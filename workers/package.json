@@ -1,0 +1,29 @@
+{
+  "name": "agentrail-workers",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "dev:remote": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute agentrail --local --file=../db/schema.sql",
+    "db:migrate": "wrangler d1 migrations apply agentrail --local",
+    "db:migrate:production": "wrangler d1 migrations apply agentrail-production --remote --env=production",
+    "db:migrate:create": "wrangler d1 migrations create agentrail",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@lucia-auth/adapter-sqlite": "^3.0.2",
+    "arctic": "^2.0.1",
+    "hono": "^4.6.18",
+    "lucia": "^3.2.2",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250102.0",
+    "vitest": "^4.0.16",
+    "wrangler": "^4.67.0"
+  }
+}

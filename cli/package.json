@@ -1,0 +1,16 @@
+{
+  "name": "agentrail",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "agentrail": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "bun build src/index.ts --outdir ./dist --target node",
+    "dev": "bun run src/index.ts"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "@types/node": "^24.10.0"
+  }
+}

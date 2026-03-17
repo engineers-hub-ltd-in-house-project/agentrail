@@ -1,0 +1,18 @@
+name = "agentrail-api"
+main = "src/index.ts"
+compatibility_date = "2025-01-15"
+compatibility_flags = ["nodejs_compat"]
+
+[limits]
+cpu_ms = 50
+
+[vars]
+FRONTEND_URL = "http://localhost:5173"
+ENVIRONMENT = "local"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "agentrail"
+database_id = "local"
+migrations_dir = "../db/migrations"
+migrations_table = "d1_migrations"

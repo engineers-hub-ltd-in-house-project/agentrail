@@ -1,0 +1,63 @@
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Build output
+dist
+build
+.output
+
+# Environment variables
+.env
+.env.local
+.env.production.local
+.env.development.local
+.env.test.local
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+*.swp
+*.swo
+*~
+Thumbs.db
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea
+
+# Testing
+coverage
+*.lcov
+.nyc_output
+
+# Misc
+*.tsbuildinfo
+.cache
+.temp
+.tmp
+
+# Bun
+bun.lockb
+
+# Cloudflare
+.wrangler
+.dev.vars
+
+# Svelte
+.svelte-kit
+
+# Claude Code local settings and sessions
+.claude/settings.local.json
+.claude/sessions/
+.claude/handoff/
+
+# CLI build output
+cli/dist/

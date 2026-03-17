@@ -1,0 +1,28 @@
+glob_matcher: doublestar
+
+pre-commit:
+  piped: true
+  commands:
+    1_format:
+      glob: '**/*.{js,ts,svelte,json,md}'
+      run: bunx prettier --write {staged_files}
+      stage_fixed: true
+    2_lint:
+      glob: '**/*.{js,ts,svelte}'
+      run: bunx eslint --fix --max-warnings=0 {staged_files}
+      stage_fixed: true
+    3_type-check:
+      run: bun run check
+    4_type-check-workers:
+      run: cd workers && bunx tsc --noEmit
+
+commit-msg:
+  commands:
+    check-message:
+      run: |
+        MSG=$(cat {1})
+        if ! echo "$MSG" | grep -qE "^(feat|fix|docs|style|refactor|test|chore|perf|ci|build|revert)(\(.+\))?: .{1,}"; then
+          echo "Invalid commit message format. Use: type(scope): subject"
+          echo "Types: feat, fix, docs, style, refactor, test, chore, perf, ci, build, revert"
+          exit 1
+        fi
